@@ -11,6 +11,7 @@ import impactMedium from './assets/sprites/impact-medium.png'
 import impactLarge from './assets/sprites/impact-large.png'
 import giftDebris from './assets/sprites/gift-debris.png'
 import elfDefeatPuff from './assets/sprites/elf-defeat-puff.png'
+import { play, setMuted, stop, stopAll } from './sounds'
 
 const { Body, Engine, Render, Runner, Events, Constraint, MouseConstraint, Mouse, Composite, Bodies } = Matter
 
@@ -30,6 +31,9 @@ const LAUNCHER_SCALE = 1.3 // world units per launcher sprite px (2x export); pu
 const LAUNCHER_POUCH = { x: 103 / 206, y: 70 / 338 } // pouch position as a fraction of the idle sprite
 const RELEASED_MS = 250
 const EFFECT_MS = 450
+const BIG_HIT_SPEED = 14 // matches the large impact effect
+const HIT_SOUND_SPEED = 2 // slower bumps are silent
+const LOSE_DELAY_MS = 6000 // time for the last snowball to finish knocking things over
 
 const loadImage = (src) => Object.assign(new Image(), { src })
 // width is the drawn width in world units
@@ -52,6 +56,8 @@ export default function Slingshot() {
   const [score, setScore] = useState(0)
   const [birdsLeft, setBirdsLeft] = useState(BIRDS_PER_LEVEL)
   const [elvesLeft, setElvesLeft] = useState(0)
+  const [lost, setLost] = useState(false)
+  const [muted, setMutedState] = useState(false)
   const scoreAtLevelStart = useRef(0)
   const scoreRef = useRef(0)
 
@@ -60,6 +66,9 @@ export default function Slingshot() {
     setScore(scoreAtLevelStart.current)
     setBirdsLeft(BIRDS_PER_LEVEL)
     setElvesLeft(0)
+    setLost(false)
+    let flying = null // the launched snowball whose flight sound is playing
+    let loseTimer = null
 
     const engine = Engine.create()
     const world = engine.world
@@ -117,6 +126,13 @@ export default function Slingshot() {
         const { bodyA, bodyB } = pair
         const hitBird = bodyA.label === 'bird' ? bodyA : bodyB.label === 'bird' ? bodyB : null
         const target = bodyA.label === 'block' ? bodyA : bodyB.label === 'block' ? bodyB : null
+        if (flying && (bodyA === flying || bodyB === flying)) {
+          stop('flight')
+          flying = null
+        }
+        if (hitBird && target && hitBird.speed > HIT_SOUND_SPEED) {
+          play(hitBird.speed > BIG_HIT_SPEED ? 'bigHit' : 'hitBlock')
+        }
         if (hitBird && (target || bodyA.label === 'elf' || bodyB.label === 'elf')) {
           const { x, y } = pair.collision.supports[0] ?? hitBird.position
           spawnEffect(impactSize(hitBird.speed), x, y)
@@ -130,6 +146,12 @@ export default function Slingshot() {
           setScore(scoreRef.current)
           elves -= 1
           setElvesLeft(elves)
+          play('hitElf')
+          if (elves === 0) {
+            clearTimeout(loseTimer)
+            stop('flight')
+            play('win')
+          }
           daze(elf)
           spawnEffect('puff', elf.position.x, elf.position.y)
           setTimeout(() => Composite.remove(world, elf), 800)
@@ -150,6 +172,10 @@ export default function Slingshot() {
         hasLaunched(bird, ANCHOR)
       ) {
         const spent = bird
+        stop('flight')
+        play('launch')
+        play('flight')
+        flying = spent
         launcherRef.current.src = launcherReleased
         setTimeout(() => {
           if (launcherRef.current) launcherRef.current.src = launcherIdle
@@ -158,6 +184,12 @@ export default function Slingshot() {
         if (remaining === 0) {
           remaining = -1
           elastic.bodyB = null
+          loseTimer = setTimeout(() => {
+            if (elves === 0) return
+            stop('flight')
+            play('lose')
+            setLost(true)
+          }, LOSE_DELAY_MS)
         } else {
           bird = Bodies.circle(ANCHOR.x, ANCHOR.y, BIRD_RADIUS, birdOptions)
           Composite.add(world, bird)
@@ -287,6 +319,8 @@ export default function Slingshot() {
     window.addEventListener('resize', fit)
 
     return () => {
+      clearTimeout(loseTimer)
+      stopAll()
       window.removeEventListener('resize', fit)
       Events.off(render, 'afterRender', drawTrajectory)
       Events.off(render, 'afterRender', drawEffects)
@@ -300,9 +334,16 @@ export default function Slingshot() {
   }, [levelIndex, attempt])
 
   const goToLevel = (i) => {
+    play('click')
     scoreAtLevelStart.current = i === levelIndex ? scoreAtLevelStart.current : scoreRef.current
     setLevelIndex(i)
     setAttempt((a) => a + 1)
+  }
+
+  const toggleMute = () => {
+    setMuted(!muted)
+    play('click') // only heard when turning sound back on
+    setMutedState(!muted)
   }
 
   return (
@@ -322,8 +363,10 @@ export default function Slingshot() {
         <button disabled={levelIndex === LEVELS.length - 1} onClick={() => goToLevel(levelIndex + 1)}>
           Next level
         </button>
+        <button onClick={toggleMute}>{muted ? 'Sound off' : 'Sound on'}</button>
       </div>
       {elvesLeft === 0 && <div style={bannerStyle}>Level cleared!</div>}
+      {lost && <div style={bannerStyle}>Out of snowballs!</div>}
     </div>
   )
 }
