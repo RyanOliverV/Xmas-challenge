@@ -12,6 +12,7 @@ import impactMedium from './assets/sprites/impact-medium.png'
 import impactLarge from './assets/sprites/impact-large.png'
 import giftDebris from './assets/sprites/gift-debris.png'
 import elfDefeatPuff from './assets/sprites/elf-defeat-puff.png'
+import { getBest, saveBest } from './highScores'
 import { play, setMuted, stop, stopAll } from './sounds'
 import Hud from './Hud'
 
@@ -43,8 +44,6 @@ const LAUNCHER_POSES = {
 }
 const RELEASED_MS = 250
 const EFFECT_MS = 450
-const BIG_HIT_SPEED = 14 // matches the large impact effect
-const HIT_SOUND_SPEED = 2 // slower bumps are silent
 const LOSE_DELAY_MS = 6000 // time for the last snowball to finish knocking things over
 
 const loadImage = (src) => Object.assign(new Image(), { src })
@@ -62,16 +61,19 @@ const queuedSnowballImage = loadImage(snowball)
 const QUEUE_OFFSET = 120 // world units from the sling to the first waiting snowball
 const QUEUE_GAP = 6 // world units between waiting snowballs
 
-export default function Slingshot() {
+export default function Slingshot({ startLevel = 0 }) {
   const containerRef = useRef(null)
   const bgRef = useRef(null)
   const launcherRef = useRef(null)
-  const [levelIndex, setLevelIndex] = useState(0)
+  const [levelIndex, setLevelIndex] = useState(startLevel)
   const [attempt, setAttempt] = useState(0)
   const [score, setScore] = useState(0)
   const [birdsLeft, setBirdsLeft] = useState(BIRDS_PER_LEVEL)
   const [elvesLeft, setElvesLeft] = useState(0)
   const [lost, setLost] = useState(false)
+  const [cleared, setCleared] = useState(false)
+  const [best, setBest] = useState(() => getBest(startLevel))
+  const [newBest, setNewBest] = useState(false)
   const [muted, setMutedState] = useState(false)
   const scoreAtLevelStart = useRef(0)
   const scoreRef = useRef(0)
@@ -82,6 +84,9 @@ export default function Slingshot() {
     setBirdsLeft(BIRDS_PER_LEVEL)
     setElvesLeft(0)
     setLost(false)
+    setCleared(false)
+    setNewBest(false)
+    setBest(getBest(levelIndex))
     let flying = null // the launched snowball whose flight sound is playing
     let loseTimer = null
     let missTimer = null
@@ -223,6 +228,7 @@ export default function Slingshot() {
               clearTimeout(loseTimer)
               stop('flight')
               play('win')
+              setCleared(true)
             }
           } else {
             scoreRef.current += BLOCK_BREAK_POINTS
@@ -232,6 +238,12 @@ export default function Slingshot() {
       }
       setScore(scoreRef.current)
       setElvesLeft(elves)
+      // Points scored in this level only; the running score carries over between levels
+      const levelScore = scoreRef.current - scoreAtLevelStart.current
+      if (elves === 0 && saveBest(levelIndex, levelScore)) {
+        setBest(levelScore)
+        setNewBest(true)
+      }
     })
 
     // Reload the sling once the current bird has been released
@@ -509,6 +521,7 @@ export default function Slingshot() {
         level={levelIndex + 1}
         levelName={LEVELS[levelIndex].name}
         score={score}
+        best={best}
         birdsLeft={birdsLeft}
         elvesLeft={elvesLeft}
         muted={muted}
@@ -517,7 +530,7 @@ export default function Slingshot() {
         onNextLevel={() => goToLevel(levelIndex + 1)}
         onToggleMute={toggleMute}
       />
-      {elvesLeft === 0 && <div className="hud-banner">Level cleared!</div>}
+      {cleared && <div className="hud-banner">Level cleared!{newBest && ' New best!'}</div>}
       {lost && <div className="hud-banner">Out of snowballs!</div>}
     </div>
   )

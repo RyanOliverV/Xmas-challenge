@@ -4,14 +4,13 @@ import StartScreen from "./StartScreen";
 import "./App.css";
 
 function App() {
-  const [started, setStarted] = useState(false);
+  const [startLevel, setStartLevel] = useState(null);
 
-  if (!started) {
-    // Level select isn't built yet, so both buttons begin the game
-    return <StartScreen onPlay={() => setStarted(true)} onChooseLevel={() => setStarted(true)} />;
+  if (startLevel === null) {
+    return <StartScreen onPlay={setStartLevel} />;
   }
 
-  return <Slingshot />;
+  return <Slingshot startLevel={startLevel} />;
 }
 
 export default App;

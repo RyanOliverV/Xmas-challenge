@@ -116,6 +116,27 @@
   font-weight: 700;
 }
 
+.start__button--pick {
+  justify-content: space-between;
+  padding: 0 22px;
+  font-size: 20px;
+}
+
+.start__best {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.start__back {
+  padding: 4px 12px;
+  background: none;
+  border: none;
+  color: #163d35;
+  font: 700 16px 'Inter', sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .start__hint {
   margin: 0;
   font-size: 16px;

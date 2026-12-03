@@ -3,6 +3,9 @@ import '@fontsource/inter/400.css'
 import '@fontsource/inter/700.css'
 import '@fontsource/lilita-one/400.css'
 import './StartScreen.css'
+import { LEVELS } from './levels'
+import { getBest } from './highScores'
+import { play } from './sounds'
 import backdrop from './assets/start/backdrop.svg'
 import presentLeft from './assets/start/present-left.svg'
 import presentTall from './assets/start/present-tall.svg'
@@ -41,8 +44,13 @@ function useStageScale() {
   return scale
 }
 
-export default function StartScreen({ onPlay, onChooseLevel }) {
+export default function StartScreen({ onPlay }) {
   const scale = useStageScale()
+  const [choosing, setChoosing] = useState(false)
+  const pick = (action) => () => {
+    play('click')
+    action()
+  }
 
   return (
     <div className="start">
@@ -62,15 +70,40 @@ export default function StartScreen({ onPlay, onChooseLevel }) {
             <h1 className="start__logo">sh'elf life</h1>
             <p className="start__tagline">Tiny elves. Big trouble.</p>
           </header>
-          <div className="start__actions">
-            <button type="button" className="start__button start__button--play" onClick={onPlay}>
-              <img src={iconPlay} alt="" width="26" height="26" />
-              Play
-            </button>
-            <button type="button" className="start__button start__button--level" onClick={onChooseLevel}>
-              Choose a level
-            </button>
-          </div>
+          {choosing ? (
+            <div className="start__actions">
+              {LEVELS.map((level, i) => (
+                <button
+                  key={level.name}
+                  type="button"
+                  className="start__button start__button--level start__button--pick"
+                  onClick={pick(() => onPlay(i))}
+                >
+                  <span>
+                    {i + 1}. {level.name}
+                  </span>
+                  <span className="start__best">Best {getBest(i).toLocaleString()}</span>
+                </button>
+              ))}
+              <button type="button" className="start__back" onClick={pick(() => setChoosing(false))}>
+                Back
+              </button>
+            </div>
+          ) : (
+            <div className="start__actions">
+              <button type="button" className="start__button start__button--play" onClick={pick(() => onPlay(0))}>
+                <img src={iconPlay} alt="" width="26" height="26" />
+                Play
+              </button>
+              <button
+                type="button"
+                className="start__button start__button--level"
+                onClick={pick(() => setChoosing(true))}
+              >
+                Choose a level
+              </button>
+            </div>
+          )}
           <p className="start__hint">Pull back. Let the mischief fly.</p>
         </main>
 

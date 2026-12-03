@@ -10,6 +10,7 @@ export default function Hud({
   level,
   levelName,
   score,
+  best,
   birdsLeft,
   elvesLeft,
   muted,
@@ -28,6 +29,7 @@ export default function Hud({
           <div className="hud__score">
             <span className="hud__label">SCORE</span>
             <span className="hud__score-value">{score.toLocaleString()}</span>
+            <span className="hud__best">BEST {best.toLocaleString()}</span>
           </div>
           <div className="hud__stats">
             <span className="hud__stat" title="Snowballs left">
