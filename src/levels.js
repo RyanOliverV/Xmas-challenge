@@ -4,6 +4,14 @@ import giftSquare from './assets/sprites/gift-square.png'
 import giftTall from './assets/sprites/gift-tall.png'
 import giftBeamShort from './assets/sprites/gift-beam-short.png'
 import giftBeamLong from './assets/sprites/gift-beam-long.png'
+import giftSquareCracked from './assets/sprites/gift-square-cracked.png'
+import giftSquareBroken from './assets/sprites/gift-square-broken.png'
+import giftTallCracked from './assets/sprites/gift-tall-cracked.png'
+import giftTallBroken from './assets/sprites/gift-tall-broken.png'
+import giftBeamShortCracked from './assets/sprites/gift-beam-short-cracked.png'
+import giftBeamShortBroken from './assets/sprites/gift-beam-short-broken.png'
+import giftBeamLongCracked from './assets/sprites/gift-beam-long-cracked.png'
+import giftBeamLongBroken from './assets/sprites/gift-beam-long-broken.png'
 import scout from './assets/sprites/elf-scout.png'
 import scoutDazed from './assets/sprites/elf-scout-dazed.png'
 import armored from './assets/sprites/elf-armored.png'
@@ -16,13 +24,14 @@ const { Bodies, Composites } = Matter
 // Exported PNGs are 2x with a 4px (2x) stroke margin on every side
 const SPRITE_PAD = 8
 const SPRITES = {
-  square: { texture: giftSquare, w: 248, h: 248 },
-  tall: { texture: giftTall, w: 168, h: 268 },
-  beamShort: { texture: giftBeamShort, w: 408, h: 138 },
-  beamLong: { texture: giftBeamLong, w: 608, h: 108 },
+  square: { texture: giftSquare, cracked: giftSquareCracked, broken: giftSquareBroken, w: 248, h: 248 },
+  tall: { texture: giftTall, cracked: giftTallCracked, broken: giftTallBroken, w: 168, h: 268 },
+  beamShort: { texture: giftBeamShort, cracked: giftBeamShortCracked, broken: giftBeamShortBroken, w: 408, h: 138 },
+  beamLong: { texture: giftBeamLong, cracked: giftBeamLongCracked, broken: giftBeamLongBroken, w: 608, h: 108 },
 }
 
-const ELF_WIDTH = 50 // drawn width; the PNGs share a ~390px (2x) width
+const ELF_WIDTH = 50 // drawn width of the artwork
+const ELF_ART_WIDTH = 398 // artwork width in the 2x PNGs (~406px wide minus the stroke margin)
 const ELVES = {
   scout: { ready: scout, dazed: scoutDazed },
   armored: { ready: armored, dazed: armoredDazed },
@@ -35,7 +44,7 @@ const elf = (x, floorY, type = 'scout') => {
     label: 'elf',
     friction: 0.8,
     chamfer: { radius: 10 },
-    render: { sprite: { texture: ELVES[type].ready, xScale: ELF_WIDTH / 382, yScale: ELF_WIDTH / 382 } },
+    render: { sprite: { texture: ELVES[type].ready, xScale: ELF_WIDTH / ELF_ART_WIDTH, yScale: ELF_WIDTH / ELF_ART_WIDTH } },
   })
   body.elfType = type
   return body
@@ -43,6 +52,11 @@ const elf = (x, floorY, type = 'scout') => {
 
 export const daze = (body) => {
   body.render.sprite.texture = ELVES[body.elfType].dazed
+}
+
+export const damageBlock = (body, healthFraction) => {
+  const s = SPRITES[body.blockKind]
+  body.render.sprite.texture = healthFraction <= 0.5 ? s.broken : s.cracked
 }
 
 // Stretch a sprite so its artwork exactly covers a w x h body
@@ -54,8 +68,11 @@ const sprite = (kind, w, h) => {
 export const WORLD = { width: 1800, height: 900, groundY: 850 }
 const GROUND_TOP = WORLD.groundY - 25
 
-const block = (x, y, w, h, kind = 'square') =>
-  Bodies.rectangle(x, y, w, h, { label: 'block', friction: 0.8, render: sprite(kind, w, h) })
+const block = (x, y, w, h, kind = 'square') => {
+  const body = Bodies.rectangle(x, y, w, h, { label: 'block', friction: 0.8, render: sprite(kind, w, h) })
+  body.blockKind = kind
+  return body
+}
 
 const beam = (x, y, w, h) => block(x, y, w, h, w / h > 4 ? 'beamLong' : 'beamShort')
 

@@ -2,20 +2,24 @@ import musicSrc from './assets/sounds/background music - loop.mp3'
 import launchSrc from './assets/sounds/cannon.wav'
 import flightSrc from './assets/sounds/in-flight.mp3'
 import hitBlockSrc from './assets/sounds/mario_hit_block.mp3'
-import bigHitSrc from './assets/sounds/20mm_pby.wav'
 import hitElfSrc from './assets/sounds/hit_elf.wav'
+import deathSrc from './assets/sounds/death_sound.mp3'
 import winSrc from './assets/sounds/win.mp3'
 import loseSrc from './assets/sounds/lose.mp3'
-import clickSrc from './assets/sounds/sonic_button_click.mp3'
+import missionFailedSrc from './assets/sounds/mission-failed.mp3'
+import missSrc from './assets/sounds/miss.mp3'
+import clickSrc from './assets/sounds/sparkle.mp3'
 
 const SOUNDS = {
   launch: { src: launchSrc, volume: 0.6 },
   flight: { src: flightSrc, volume: 0.4 },
   hitBlock: { src: hitBlockSrc, volume: 0.5 },
-  bigHit: { src: bigHitSrc, volume: 0.5 },
   hitElf: { src: hitElfSrc, volume: 0.7 },
+  death: { src: deathSrc, volume: 0.7 },
   win: { src: winSrc, volume: 0.7 },
   lose: { src: loseSrc, volume: 0.7 },
+  missionFailed: { src: missionFailedSrc, volume: 0.7 },
+  miss: { src: missSrc, volume: 0.6 },
   click: { src: clickSrc, volume: 0.6 },
 }
 const MUSIC_VOLUME = 0.3
@@ -50,7 +54,7 @@ for (const type of ['pointerdown', 'keydown']) {
 export function play(name) {
   if (muted) return
   const now = performance.now()
-  if (now - (lastPlayed[name] ?? 0) < MIN_GAP_MS) return
+  if (name !== 'click' && now - (lastPlayed[name] ?? 0) < MIN_GAP_MS) return
   lastPlayed[name] = now
   const audio = base[name].cloneNode()
   audio.volume = base[name].volume

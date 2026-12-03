@@ -1,0 +1,147 @@
+.start {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #f6e8ce;
+  color: #163d35;
+  font-family: 'Inter', sans-serif;
+}
+
+.start__stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+}
+
+.start__backdrop,
+.start__sprite {
+  position: absolute;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.start__backdrop {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.start__menu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 116px 0 100px;
+  white-space: nowrap;
+}
+
+.start__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.start__title > * {
+  margin: 0;
+}
+
+.start__eyebrow {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.96px;
+}
+
+.start__logo {
+  font-family: 'Lilita One', sans-serif;
+  font-size: 116px;
+  font-weight: 400;
+  line-height: normal;
+  -webkit-text-stroke: 12px #fff3d6;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+}
+
+.start__tagline {
+  font-size: 24px;
+}
+
+.start__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.start__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 320px;
+  border: 3px solid #163d35;
+  border-radius: 18px;
+  box-shadow: 0 5px 0 #163d35;
+  color: #163d35;
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.start__button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #163d35;
+}
+
+.start__button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #163d35;
+}
+
+.start__button--play {
+  gap: 12px;
+  height: 78px;
+  background: #f4be4f;
+  font-family: 'Lilita One', sans-serif;
+  font-size: 32px;
+}
+
+.start__button--level {
+  height: 60px;
+  background: #fff3d6;
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.start__hint {
+  margin: 0;
+  font-size: 16px;
+}
+
+.start__controls {
+  position: absolute;
+  left: 1136px;
+  top: 82px;
+  display: flex;
+  gap: 12px;
+}
+
+.start__icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid #163d35;
+  border-radius: 16px;
+  background: #fff3d6;
+  cursor: pointer;
+}
+
+.start__icon-button:hover {
+  background: #fde9b8;
+}

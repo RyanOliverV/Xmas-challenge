@@ -1,0 +1,69 @@
+<svg width="1328" height="747" viewBox="0 0 1328 747" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="sh&#39;elf life &#226;&#128;&#162; Start screen" clip-path="url(#clip0_0_1)">
+<rect width="1328" height="747" fill="#F6E8CE"/>
+<g id="Indoor room backdrop">
+<g id="Wallpaper &#226;&#128;&#162; aligned layer" clip-path="url(#clip1_0_1)">
+<g id="Wallpaper">
+<path id="Vector" d="M1328 0H0V747H1328V0Z" fill="#F6E8CE"/>
+<path id="Vector_2" opacity="0.32" d="M32 0V540M80 0V540M128 0V540M176 0V540M224 0V540M272 0V540M320 0V540M368 0V540M416 0V540M464 0V540M512 0V540M560 0V540M608 0V540M656 0V540M704 0V540M752 0V540M800 0V540M848 0V540M896 0V540M944 0V540M992 0V540M1040 0V540M1088 0V540M1136 0V540M1184 0V540M1232 0V540M1280 0V540" stroke-width="2" stroke="#DFCEA9"/>
+</g>
+</g>
+<g id="Wall trim &#226;&#128;&#162; aligned layer">
+<g id="Wall trim">
+<path id="Vector_3" d="M1328 540H0V650H1328V540Z" fill="#7D9180"/>
+<path id="Vector_4" d="M24 566H188V629H24V566ZM212 566H376V629H212V566ZM400 566H564V629H400V566ZM588 566H752V629H588V566ZM776 566H940V629H776V566ZM964 566H1128V629H964V566ZM1152 566H1304V629H1152V566Z" stroke-width="2" stroke="#526E5D"/>
+<path id="Vector_5" d="M1328 540H0V553H1328V540Z" fill="#95A38B"/>
+<path id="Vector_6" d="M0 541.5H1328" stroke-width="3" stroke="#163D35"/>
+<path id="Vector_7" d="M0 553H1328" stroke-width="2" stroke="#526E5D"/>
+<path id="Vector_8" d="M1328 638H0V650H1328V638Z" fill="#6B806E"/>
+<path id="Vector_9" d="M0 638H1328" stroke-width="2" stroke="#526E5D"/>
+</g>
+</g>
+<g id="Room decorations &#226;&#128;&#162; aligned layer">
+<g id="Room decorations">
+<g id="Window">
+<path id="Vector_10" d="M276 110H94C92.3431 110 91 111.343 91 113V350C91 351.657 92.3431 353 94 353H276C277.657 353 279 351.657 279 350V113C279 111.343 277.657 110 276 110Z" fill="#FFFAEB" stroke-width="3" stroke="#163D35"/>
+<path id="Vector_11" d="M267 124H103V339H267V124Z" fill="#597B8B" stroke-width="2.5" stroke="#163D35"/>
+<path id="Vector_12" d="M185 124V339M103 230H267" stroke-width="13" stroke="#163D35"/>
+<path id="Vector_13" d="M185 124V339M103 230H267" stroke-width="8" stroke="#FFFAEB"/>
+<path id="Vector_14" d="M285 351H85C83.8954 351 83 351.895 83 353V360C83 361.105 83.8954 362 85 362H285C286.105 362 287 361.105 287 360V353C287 351.895 286.105 351 285 351Z" fill="#FFFAEB" stroke-width="3" stroke="#163D35"/>
+<path id="Vector_15" d="M82 105H185C169 128 148 137 126 131C111 128 96 120 82 124V105Z" fill="#B66A5C" stroke-width="3" stroke-linejoin="round" stroke="#163D35"/>
+<path id="Vector_16" d="M185 105H288V124C274 120 259 128 244 131C222 137 201 128 185 105Z" fill="#B66A5C" stroke-width="3" stroke-linejoin="round" stroke="#163D35"/>
+<path id="Vector_17" d="M104 110C111.333 117.333 120 122 130 124M266 110C258.667 117.333 250 122 240 124" stroke-width="2" stroke-linecap="round" stroke="#92584E"/>
+<path id="Vector_18" d="M82 104H288" stroke-width="4" stroke-linecap="round" stroke="#163D35"/>
+</g>
+<g id="Garland">
+<path id="Vector_19" d="M38 27C140.667 57.6667 243.333 59 346 31C448.667 60.3333 554.667 61 664 33C773.333 61 879.333 60.3333 982 31C1084.67 59 1187.33 57.6667 1290 27" stroke-width="5" stroke-linecap="round" stroke="#163D35"/>
+<path id="Vector_20" d="M38 27C140.667 57.6667 243.333 59 346 31C448.667 60.3333 554.667 61 664 33C773.333 61 879.333 60.3333 982 31C1084.67 59 1187.33 57.6667 1290 27" stroke-width="3" stroke-linecap="round" stroke="#82906B"/>
+<path id="Vector_21" d="M108 43V52M260 48V57M421 47V56M574 51V60M754 51V60M907 47V56M1068 48V57M1220 43V52" stroke-width="2" stroke="#163D35"/>
+<g id="Fairy-lights">
+<path id="Vector_22" d="M108 64C110.761 64 113 60.866 113 57C113 53.134 110.761 50 108 50C105.239 50 103 53.134 103 57C103 60.866 105.239 64 108 64Z" fill="#DFC070" stroke-width="2" stroke="#163D35"/>
+<path id="Vector_23" d="M260 69C262.761 69 265 65.866 265 62C265 58.134 262.761 55 260 55C257.239 55 255 58.134 255 62C255 65.866 257.239 69 260 69Z" fill="#DFC070" stroke-width="2" stroke="#163D35"/>
+<path id="Vector_24" d="M421 68C423.761 68 426 64.866 426 61C426 57.134 423.761 54 421 54C418.239 54 416 57.134 416 61C416 64.866 418.239 68 421 68Z" fill="#DFC070" stroke-width="2" stroke="#163D35"/>
+<path id="Vector_25" d="M574 72C576.761 72 579 68.866 579 65C579 61.134 576.761 58 574 58C571.239 58 569 61.134 569 65C569 68.866 571.239 72 574 72Z" fill="#DFC070" stroke-width="2" stroke="#163D35"/>
+<path id="Vector_26" d="M754 72C756.761 72 759 68.866 759 65C759 61.134 756.761 58 754 58C751.239 58 749 61.134 749 65C749 68.866 751.239 72 754 72Z" fill="#DFC070" stroke-width="2" stroke="#163D35"/>
+<path id="Vector_27" d="M907 68C909.761 68 912 64.866 912 61C912 57.134 909.761 54 907 54C904.239 54 902 57.134 902 61C902 64.866 904.239 68 907 68Z" fill="#DFC070" stroke-width="2" stroke="#163D35"/>
+<path id="Vector_28" d="M1068 69C1070.76 69 1073 65.866 1073 62C1073 58.134 1070.76 55 1068 55C1065.24 55 1063 58.134 1063 62C1063 65.866 1065.24 69 1068 69Z" fill="#DFC070" stroke-width="2" stroke="#163D35"/>
+<path id="Vector_29" d="M1220 64C1222.76 64 1225 60.866 1225 57C1225 53.134 1222.76 50 1220 50C1217.24 50 1215 53.134 1215 57C1215 60.866 1217.24 64 1220 64Z" fill="#DFC070" stroke-width="2" stroke="#163D35"/>
+</g>
+</g>
+</g>
+</g>
+<g id="Floorboards &#226;&#128;&#162; aligned layer">
+<g id="Floorboards">
+<path id="Vector_30" d="M1328 650H0V747H1328V650Z" fill="#C6A276"/>
+<path id="Vector_31" d="M0 674H1328M0 698H1328M0 722H1328" stroke-width="1.5" stroke="#A88863"/>
+<path id="Vector_32" d="M0 650H1328" stroke-width="3" stroke="#163D35"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_1">
+<rect width="1328" height="747" fill="white"/>
+</clipPath>
+<clipPath id="clip1_0_1">
+<rect width="1328" height="747" fill="white"/>
+</clipPath>
+</defs>
+</svg>
