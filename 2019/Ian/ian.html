@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title></title>
+</head>
+	<style>
+		canvas {
+			/*background: grey;*/
+		}
+	</style>
+<body>
+	<canvas id="myCanvas" width="512" height="512"></canvas>
+	<script type="text/javascript">
+
+		var VERTICAL = 270;
+		var SW = 512;
+		var SH = 512;
+
+		let divisions = 3;
+		let DIVISIONS_MAX = 5;
+
+		let sideAngle = 35;
+		let SIDE_ANGLE_MIN = 1;
+		let SIDE_ANGLE_MAX = 365;
+
+		var c = document.getElementById("myCanvas");
+		var ctx = c.getContext("2d");
+		ctx.strokeStyle = "#046b09"
+
+		//convert degrees to radians
+		function d2r(degrees){
+		  var pi = Math.PI;
+		  return degrees * (pi/180);
+		}
+
+		//convert polar cordinates to cartesian cordinates
+		function p2c(base,radius,angle){
+			var x = radius * Math.cos(d2r(angle))
+			var y = radius * Math.sin(d2r(angle))
+			return{
+				x:x + base.x,
+				y:y + base.y
+			}
+		}
+
+		//recursive tree drawing algorithm
+		function draw_node(base, angle,size, recursionLevel){
+			//prevent stack overflow
+			if(recursionLevel >= 25 || size < 16) {
+				return;
+			}
+
+			ctx.moveTo(base.x, base.y);
+			let pos = p2c(base,size,angle);
+			ctx.lineTo(pos.x, pos.y);
+			ctx.stroke();
+			var subPositions = [];
+			for(var i = 1; i <= divisions; i++){
+				var maxexp = Math.exp(divisions);
+				var calcpos = (Math.exp(i) / maxexp) * size;
+				//subPositions.push(p2c(base, (size/divisions)*i,angle));
+				subPositions.push(p2c(base, calcpos,angle));
+			}
+			subPositions.forEach(function(pos){
+				draw_node(pos,angle - (sideAngle ), size /2, recursionLevel +1);
+				draw_node(pos,angle + (sideAngle ), size /2, recursionLevel +1);
+			})
+		}
+
+		function changeBranchAngle(slider){
+			console.log(slider.value);
+			sideAngle = (SIDE_ANGLE_MAX / 100) * slider.value;
+			ctx.clearRect(0, 0, SW, SH);
+			ctx.beginPath();
+			draw_node({x:SW/2,y:SH},VERTICAL,SH/2,1);
+		}
+
+		function changeDivisions(slider){
+			console.log(slider.value);
+			divisions	 = (DIVISIONS_MAX	 / 100) * slider.value;
+			ctx.clearRect(0, 0, SW, SH);
+			ctx.beginPath();
+			draw_node({x:SW/2,y:SH},VERTICAL,SH/2,1);
+		}
+
+		draw_node({x:SW/2,y:SH},VERTICAL,SH/2,1);
+
+	</script>
+	<div class="slidecontainer">
+		<span>Branch Angle</span>
+		<input type="range" min="1" max="100" value="50" class="slider" id="myRange" onchange="changeBranchAngle(this)">
+	</div>
+	<div class="slidecontainer">
+		<span>No of divisions</span>
+		<input type="range" min="1" max="100" value="50" class="slider" id="myRange" onchange="changeDivisions(this)">
+	</div>
+</body>
+</html>

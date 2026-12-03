@@ -1,0 +1,99 @@
+* {
+    font-family:'Courier New', Courier, monospace;
+    line-height:20px;
+}
+/* base Colors */
+.color-red{
+    color:red;
+}
+.color-blue{
+    color:blue;
+}
+.color-green{
+    color:green;
+}
+.color-gold{
+    color:gold;
+}
+.color-silver{
+    color: silver;
+}
+.color-darkgreen{
+    color:darkgreen;
+}
+.color-brown{
+    color:brown;
+}
+
+/* Tree */
+.tree{
+    font-size:18px;
+}
+.tree-topper i{
+    color:gold;
+    font-size:28px;
+}
+.tree-inner{
+    background-color:darkgreen;
+}
+.tree-left{
+    background: linear-gradient(to bottom right, transparent 50%,darkgreen 50%);
+}
+.tree-right{
+    background: linear-gradient(to bottom left, transparent 50%,darkgreen 50%);
+}
+
+.base{
+    background-color:brown;
+}
+
+
+/* Lights */
+.light{
+    color:white;
+}
+.twinkle{
+    animation: twinkle-lights 4s infinite;
+}
+.twinkle-delay-1{
+    animation-delay:0.5s;
+}
+.twinkle-delay-2{
+    animation-delay:1s;
+}
+.twinkle-delay-3{
+    animation-delay:1.5s;
+}
+.twinkle-delay-4{
+    animation-delay:2s;
+}
+.twinkle-delay-5{
+    animation-delay:2.5s;
+}
+.twinkle-delay-6{
+    animation-delay:3s;
+}
+.twinkle-delay-7{
+    animation-delay:3.5s;
+}
+
+@keyframes twinkle-lights {
+    0% {
+        color: white;
+    }
+    20%{
+        color:red;
+    }
+    40%{
+        color:cyan;
+    }
+    60%{
+        color:yellow;
+    }
+    80%{
+        color:lime;
+    }
+    100%{
+        color: darkgreen;
+    }
+}

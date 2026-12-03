@@ -1,0 +1,128 @@
+<html>
+    <head>
+        <script>
+            //Tree options
+            var tree={
+                height:30,
+                baubles:true,
+                baubleDensity:60,
+                baubleTypes:[
+                    "&Ograve;",
+                    "&Theta;",
+                    "&Oacute;",
+                    "&copy;",
+                    "&reg;",
+                    "O",
+                    "o",
+                    "S",
+                ],
+                baubleColors:[
+                    "blue",
+                    "red",
+                    "gold",
+                    "silver",
+                ],
+                lights:true,
+                lightsTwinkle:true,
+                topperTypes:[
+                    "star",
+                ]
+            }
+
+            //Setup the Treep
+            function treeSetup(){
+                if(tree && tree.height){
+                    var treeWidth=tree.height;
+                    //determine width of tree from height
+                    if(tree.height%2===0){treeWidth=tree.height-1;}//make sure width is always ODD
+                    var mainPadding=treeWidth-2;
+                    var html="<div class='tree color-green'>";
+
+                    //Tree Topper
+                    if(tree.topperTypes.length){
+                        html+="<span class='tree-topper'>";
+
+                        for(var y=0;y<=mainPadding;y++){
+                            html+="&nbsp;";
+                        }
+                        html+="<i class='fa fa-";
+                        html+=tree.topperTypes[Math.floor(Math.random()*tree.topperTypes.length)];
+                        html+="'></i>";
+
+                        html+="</span><br/>";
+                    }else{
+
+                    }
+
+                    //generate the tree
+                    for(var y=1;y<tree.height;y++){
+                        //determine how wide to make it
+                        var curTreeWidth=y*2;
+                        if(curTreeWidth%2!=0){curTreeWidth+=1;}
+                        var padding=Math.floor(treeWidth-curTreeWidth/2);
+
+                        //Add left padding
+                        for(var x=0;x<padding;x++){
+                            html+="&nbsp;";
+                        }
+                        html+="<span class='tree-left'>&nbsp;</span><span class='tree-inner'>";
+                        //Add Tree Main
+                        for(var x=1;x<curTreeWidth;x++){
+                            if(tree.baubles && Math.floor(Math.random()*100)<tree.baubleDensity){
+                                html+="<span class='bauble";
+                                //bauble Colour
+                                html+=" color-"+tree.baubleColors[Math.floor(Math.random()*tree.baubleColors.length)];
+                                html+="'>";
+                                //Bauble Shape
+                                html+=tree.baubleTypes[Math.floor(Math.random()*tree.baubleTypes.length)];
+                                html+="</span>";
+                            }else if(tree.lights && (x%3)===0){
+                                html+="<span class='light";
+                                if(tree.lightsTwinkle){
+                                    html+=" twinkle";
+                                    html+=" twinkle-delay-"+Math.floor(Math.random()*8);
+                                }
+                                html+="'>*</span>";
+                            }else{
+                                html+="&nbsp;";
+                            }
+                        }
+                        html+="</span><span class='tree-right'>&nbsp;</span>";
+
+                        //add right padding
+                        for(var x=(padding+curTreeWidth);x<treeWidth;x++){
+                            html+="&nbsp;";
+                        }
+
+                        html+="<br/>";
+                    }
+
+                    //generate the base
+                    for(var x=0;x<2;x++){
+                        for(var y=0;y<mainPadding;y++){
+                            html+="&nbsp;";
+                        }
+                        html+="<span class='base'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><br/>";
+                    }
+                    html+="</div>";
+
+                    var body=document.getElementsByTagName("body");
+                    body[0].innerHTML = html;
+                }
+            }
+
+            if(document.readyState === "complete") {
+                treeSetup();
+            }else{
+                window.addEventListener("load", treeSetup, false);
+            }
+        </script>
+        <!-- Font awesome -->
+        <link rel="stylesheet" href="./css/all.min.css" />
+        <!---->
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+
+    </body>
+</html>
